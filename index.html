@@ -236,6 +236,7 @@ nav .in{max-width:var(--wrap);margin:0 auto;height:100%;display:flex;align-items
 .cintro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(18px,3vw,40px);align-items:center}
 .cintro .disp{font-size:clamp(48px,7vw,96px);color:var(--red)}
 .cintro p{margin-top:14px;font-size:17px;color:#2a1a20;max-width:48ch}
+.cintro .idea{background:var(--pink);border-left:4px solid var(--red);padding:12px 16px;font-size:16px;max-width:52ch}.cintro .idea b{color:var(--red)}
 .cpic{background:var(--navy);border-radius:var(--r);padding:clamp(12px,2vw,20px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cpic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
 .lvlnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -313,7 +314,7 @@ textarea{min-height:110px;resize:vertical}
 /* ABOUT (scrapbook) */
 .page[data-page=about]{background:#fbfaf7}
 .ahead{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:clamp(36px,5vw,60px) 0 10px}
-.ahead h1{font:400 clamp(52px,8vw,104px)/1 "Permanent Marker",cursive;color:var(--navy)}
+.ahead h1{font:800 clamp(46px,7vw,96px)/.95 var(--disp);text-transform:uppercase;letter-spacing:.01em;color:var(--navy)}
 .ahead i{width:16px;align-self:stretch;background:var(--red);max-height:110px}
 .ahead p{flex-basis:100%;font-size:17px;color:var(--mute);max-width:62ch;margin-top:6px}
 .col{columns:3 240px;column-gap:18px;margin-top:24px}
@@ -342,14 +343,15 @@ textarea{min-height:110px;resize:vertical}
 
 /* PLAY */
 .playw{display:flex;flex-direction:column;align-items:center;text-align:center}
-.phead{max-width:720px}
-.phead p{color:var(--mute);margin-top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .gwrap{position:relative;border-radius:8px;overflow:hidden;border:3px solid var(--navy);box-shadow:8px 8px 0 var(--red);background:#0a2148;aspect-ratio:9/16;width:min(360px,100%);max-height:calc(100svh - 110px);margin:26px auto 0}
 #game{display:block;width:100%;height:100%;image-rendering:pixelated;outline:none;touch-action:none}
 #game:focus-visible{box-shadow:inset 0 0 0 3px #fff}
 .px{font-family:var(--px)}
 .hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:12px 14px;font-size:10px;color:#fff;text-shadow:2px 2px 0 #000;pointer-events:none}
 .hud b{color:var(--gold);font-weight:400}
+.hearts{display:flex;gap:4px;align-items:center}.hearts i{width:14px;height:12px;background:rgba(255,255,255,.28);clip-path:polygon(0 25%,15% 0,40% 0,50% 18%,60% 0,85% 0,100% 25%,100% 50%,50% 100%,0 50%);filter:drop-shadow(2px 2px 0 #000)}.hearts i.on{background:#ef3340}.hearts em{font-style:normal;color:var(--gold);margin-left:4px}
+.gwrap.hurt:after{content:"";position:absolute;inset:0;background:rgba(200,16,46,.35);pointer-events:none}
 .ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(11,37,82,.78);padding:22px;color:#fff}
 .ov[hidden]{display:none}
 .ov h3{font:11px/1.6 var(--px);color:var(--gold)}
@@ -561,9 +563,10 @@ dialog.lb button{position:fixed;top:14px;right:14px;width:48px;height:48px;borde
    <div class="rv">
     <h2 class="disp">Three levels, one climb</h2>
     <p>My plan works like a game with three levels. Recruit gets more schools into TSA. Hype makes members want to stay involved. Keep makes sure first-years find their event and come back next year. Scroll down and my pixel self will hop along with you.</p>
+    <p class="idea"><b>An idea from DECA:</b> DECA gives placers glass trophies and big school shoutouts, and you can see how hard members push to make it to ICDC because of it. TNTSA can bring that same energy with school trophies, school shoutouts and more competitions every student can join.</p>
     <div class="lvlnav" id="lvlnav"></div>
    </div>
-   <div class="cpic rv"><img src="img/so-selfie.jpg" alt="Amrutha taking a selfie with two teammates" loading="lazy" style="object-position:70% 50%"><img src="img/svc-3.jpg" alt="Amrutha leading a library workshop" loading="lazy"></div>
+   <div class="cpic rv"><img src="img/so-selfie.jpg" alt="Amrutha taking a selfie with two teammates" loading="lazy" style="object-position:70% 50%"><img src="img/tsa-silver.jpg" alt="Amrutha holding her TSA Silver Achievement Award" loading="lazy" style="object-position:50% 30%"></div>
   </div>
   <div class="climb" id="climb">
    <div class="lane" id="lane" aria-hidden="true"><canvas id="mini" width="14" height="18"></canvas></div>
@@ -614,7 +617,7 @@ dialog.lb button{position:fixed;top:14px;right:14px;width:48px;height:48px;borde
 <!-- ABOUT -->
 <section class="page sub" data-page="about">
  <div class="wrap">
-  <div class="ahead"><h1>Amrutha Sree</h1><i aria-hidden="true"></i><p>The person behind the platforms. I code, I dance, I teach, and I'm usually planning three projects at once.</p></div>
+  <div class="ahead"><h1>Amrutha Sree Murahari</h1><i aria-hidden="true"></i><p>The person behind the platforms. I code, I dance, I teach, and I'm usually planning three projects at once.</p></div>
   <div class="col" id="col"></div>
   <h2 class="shelf-h rv">On my shelf right now</h2>
   <div class="shelf rv"><div class="books" id="books"></div></div>
@@ -625,15 +628,11 @@ dialog.lb button{position:fixed;top:14px;right:14px;width:48px;height:48px;borde
 <!-- PLAY -->
 <section class="page sub" data-page="play">
  <div class="wrap playw" style="padding-top:clamp(30px,4vw,50px);padding-bottom:clamp(40px,5vw,70px)">
-  <div class="phead">
-   <p class="eyebrow">Play</p>
-   <h1 class="h2" style="margin-top:6px">Climb past the blueprint</h1>
-   <p>This year's TSA theme is Beyond the Blueprint, so the game is too. You bounce on your own: steer with ← → or tap either side. The higher you go, the sturdier the platforms get, and every few hops you land on one of my platforms.</p>
-  </div>
+  <h1 class="sr">Play the climbing game</h1>
   <div class="gwrap" id="gwrap">
    <canvas id="game" width="180" height="320" tabindex="0" aria-label="Climbing game. Move with the left and right arrow keys or tap the left or right side. Climb to find each of my platforms."></canvas>
-   <div class="hud px" aria-hidden="true"><span>1-UP <b id="lives">×3</b></span><span id="stage">BLUEPRINT</span><span>HEIGHT <b id="score">0</b></span></div>
-   <div class="ov" id="ov"><div><h3>HOW TO PLAY</h3><p>← → or tap a side to steer. You bounce on your own. Grab boosters, climb out of the blueprint, and find my three platforms.</p><button id="go">START</button></div></div>
+   <div class="hud px" aria-hidden="true"><span class="hearts" id="lives"></span><span id="stage">BLUEPRINT</span><span>HEIGHT <b id="score">0</b></span></div>
+   <div class="ov" id="ov"><div><h3>HOW TO PLAY</h3><p>← → or tap a side to steer. You bounce on your own. You have 3 hearts: fall off the bottom and you lose one. Grab boosters, climb out of the blueprint, and find my three platforms.</p><button id="go">START</button></div></div>
    <div class="sign" id="sign" hidden role="status"></div>
    <div class="gtoast" id="gtoast" hidden></div>
   </div>
@@ -690,7 +689,7 @@ const PLAN=[
  {n:'Hype',t:'TNTSA Ambassadors',s:'Make TSA the club everyone wants in on',pr:'Every region telling its own story, every week.',
   issue:'Most members never get to see how fun TSA actually is, and one state account can’t make all that content by itself.',
   why:'Members see what TSA really looks like, and their friends want in.',
-  sol:['2–3 student ambassadors per region who send clips and stories to the state account','Event of the Week: a “this event in 30 seconds” reel, plus members’ own designs and entries featured','A Road to Nationals series that follows Tennessee’s qualifiers','A Tennessee delegation look: matching style, state pins to trade and a send-off post'],
+  sol:['2–3 student ambassadors per region who send clips and stories to the state account','Event of the Week: a “this event in 30 seconds” reel, plus members’ own designs and entries featured','A Road to Nationals series that follows Tennessee’s qualifiers','A Tennessee delegation look: matching style, state pins to trade and a send-off post','School trophies at State, so chapters that place take home something with their school’s name on it','School shoutouts on stage and on the state account for every school with placers','More competitions during the year, like quick state challenges any member can enter'],
   steps:[['FIRST MONTH','Pick ambassadors in every region and set up how they send in clips.'],['EVERY WEEK','Post Event of the Week with members’ work.'],['THIS SPRING','Run Road to Nationals and the delegation send-off.']],
   proof:'I’ve been studying what kind of posts students actually stop scrolling for, and I’d build the series around that.'},
  {n:'Keep',t:'Placers Pass It On',s:'Keep members coming back year after year',pr:'The people who placed help the next class place too.',
@@ -814,7 +813,6 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 const COL=[
  ['p','img/so-selfie.jpg','Science Olympiad crew','-2deg'],
  ['t','','Bharatanatyam','Performer, dance teacher and choreographer'],
- ['f'],
  ['p','img/svc-craft.jpg','Craft day at the library','2deg','t2'],
  ['t','w','Violinist',''],
  ['t','r','Badminton Club','Vice President and co-founder'],
@@ -861,8 +859,8 @@ function addPlat(y){const hh=Math.max(0,Math.round((H-60-y)/10)),wd=wOf(hh);cons
  else if(y<potN){p.pot=1;potN=y-900;p.frag=0}
  else if(y<boostN){const r=Math.random();p.bst=r<.5?'spring':r<.8?'rocket':'net';p.frag=0;boostN=y-(220+Math.random()*200)}
  plats.push(p)}
-const WN=['BLUEPRINT','PROTOTYPE','FINAL BUILD'];let tT;function gt(m){const t=$('#gtoast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,1800)}
-function upd(){$('#lives').textContent='×'+lives+(net?' ◆':'');$('#score').textContent=best;const w=wOf(best);if(w!==world){if(world>=0)gt('WORLD '+(w+1)+': '+WN[w]);world=w;$('#stage').textContent=WN[w]}}
+const WN=['BLUEPRINT','PROTOTYPE','FINAL BUILD'];function hurt(){const g=$('#gwrap');g.classList.remove('hurt');void g.offsetWidth;g.classList.add('hurt');setTimeout(()=>g.classList.remove('hurt'),450)}let tT;function gt(m){const t=$('#gtoast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,1800)}
+function upd(){$('#lives').innerHTML=Array.from({length:Math.max(3,lives)},(_,i)=>`<i class="${i<lives?'on':''}"></i>`).join('')+(net?'<em>NET</em>':'');$('#score').textContent=best;const w=wOf(best);if(w!==world){if(world>=0)gt('WORLD '+(w+1)+': '+WN[w]);world=w;$('#stage').textContent=WN[w]}}
 const sign=$('#sign');let paused=false;
 function showSign(i){const a=PLAN[i];paused=true;inp={l:0,r:0};
  sign.hidden=false;sign.innerHTML=`<span class="lv">LEVEL ${i+1} OF 3 · ${esc(a.n.toUpperCase())}</span><b>${esc(a.t)}</b><p>${esc(a.pr)}</p><ul>${a.sol.slice(0,2).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div class="sb"><button id="cont">${i<2?'Keep climbing ▶':'Finish the climb ▶'}</button><a href="#campaign" data-l="${i}">Full plan →</a></div>`;
@@ -876,13 +874,13 @@ function step(){if(paused)return;
   if(pl.vy>0&&py+16<=p.y+.5&&pl.y+16>=p.y&&pl.x+10>p.x&&pl.x+2<p.x+p.w){if(p.gone)continue;pl.y=p.y-16;pl.vy=-4.9;if(p.frag){p.gone=1}
    if(p.bst){const b=p.bst;p.bst=0;if(b==='spring'){pl.vy=-8.5;gt('SPRING!')}else if(b==='rocket'){rocket=80;gt('TEAM BOOST!')}else{net=1;upd();gt('MENTOR NET READY')}}
    if(p.sign!==undefined&&!p.hit){p.hit=1;showSign(p.sign);return}
-   if(p.pot){p.pot=0;lives++;upd();gt('1-UP! NECTAR')}}}
+   if(p.pot){p.pot=0;lives++;upd();gt('+1 HEART! NECTAR')}}}
  const target=pl.y-H*.42;if(target<camY)camY=target;
  const h=Math.max(0,Math.round((H-60-pl.y)/10));if(h>best){best=h;upd()}
  let top=Math.min(...plats.map(p=>p.y));while(top>camY-40){top-=gap();addPlat(top)}
  plats=plats.filter(p=>p.y<camY+H+20);
  if(pl.y-camY>H+10&&net){net=0;upd();pl.vy=-9;pl.y=camY+H;gt('YOUR MENTOR CAUGHT YOU')}
- if(pl.y-camY>H+10){lives--;upd();if(lives>0){const c=plats.filter(p=>p.y-camY>H*.45&&p.y-camY<H-10).sort((a,b)=>b.y-a.y)[0]||plats[plats.length-1];pl.x=c.x+c.w/2-6;pl.y=c.y-40;pl.vy=-4.9}else{over=true;running=false;$('#ov').hidden=false;$('#ov').innerHTML=`<div><h3>GAME OVER</h3><p>You climbed ${best}. Every few hops is one of my platforms. Try again?</p><button id="go">PLAY AGAIN</button></div>`;$('#go').addEventListener('click',start);$('#go').focus({preventScroll:true})}}}
+ if(pl.y-camY>H+10){lives--;upd();hurt();if(lives>0){gt('OUCH! '+lives+(lives===1?' HEART':' HEARTS')+' LEFT');const c=plats.filter(p=>p.y-camY>H*.45&&p.y-camY<H-10).sort((a,b)=>b.y-a.y)[0]||plats[plats.length-1];pl.x=c.x+c.w/2-6;pl.y=c.y-40;pl.vy=-4.9}else{over=true;running=false;$('#ov').hidden=false;$('#ov').innerHTML=`<div><h3>GAME OVER</h3><p>You climbed ${best}. Every few hops is one of my platforms. Try again?</p><button id="go">PLAY AGAIN</button></div>`;$('#go').addEventListener('click',start);$('#go').focus({preventScroll:true})}}}
 function draw(){
  g.fillStyle='#0a2148';g.fillRect(0,0,W,H);
  const o=((-camY*.6)%16+16)%16;g.fillStyle='rgba(160,190,255,.07)';for(let x=0;x<W;x+=16)g.fillRect(x,0,1,H);for(let y=o;y<H;y+=16)g.fillRect(0,y,W,1);
