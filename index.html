@@ -435,7 +435,7 @@ dialog.lb button{position:fixed;top:14px;right:14px;width:48px;height:48px;borde
  .col{columns:2 150px;column-gap:12px}.col>*{margin-bottom:12px}
  .tt b{font-size:24px}.ff p{font-size:22px}
  .bp{padding:10px;font-size:13px}.bp .frame{padding:12px 10px 0}.bp .tb{margin:14px -10px 0;grid-template-columns:1fr 1fr}.bp .tb div:nth-child(n){border-left:1px solid rgba(255,255,255,.45);border-top:1px solid rgba(255,255,255,.45)}.bp .tb div:nth-child(2n+1){border-left:0}.bp .tb div:nth-child(-n+2){border-top:0}.bp td.n,.bp th.n{display:none}.bp th,.bp td{padding:5px 6px}.bp td.f{white-space:normal;overflow-wrap:anywhere}.bp table{table-layout:fixed}.bp th:nth-child(3),.bp td:nth-child(3){width:38%}.bp th:nth-child(4),.bp td:nth-child(4){width:28%}
- .gwrap{max-height:calc(100svh - 90px)}
+ .gwrap{max-height:calc(100svh - 124px);margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.screen{transform:none}html{scroll-behavior:auto}}
 </style>
@@ -969,6 +969,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-l]');if(a)
 function show(){let hs=location.hash.slice(1);if(hs==='powerup'){return}hs=alias[hs]||hs;const p=pages.includes(hs)?hs:'home';
  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.dataset.page===p));
  document.querySelectorAll('.nl a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ {const nl=document.querySelector('.nl'),cur=nl&&nl.querySelector('a[aria-current]');if(cur&&nl.scrollWidth>nl.clientWidth)nl.scrollTo({left:cur.offsetLeft-(nl.clientWidth-cur.offsetWidth)/2,behavior:'smooth'})}
  document.title=(p==='home'?'':p[0].toUpperCase()+p.slice(1)+' · ')+'Amrutha for TN TSA';
  scrollTo(0,0);
  requestAnimationFrame(()=>{onScroll();window.__climb&&window.__climb();
