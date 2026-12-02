@@ -128,6 +128,7 @@ nav .in{max-width:var(--wrap);margin:0 auto;height:100%;display:flex;align-items
 .show.tall .sv{aspect-ratio:4/5}.show.wide .sv{aspect-ratio:16/9}
 .show .sv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transition:opacity .5s}
 .show.fit .sv img{object-fit:contain}
+.role.stack{grid-template-columns:1fr}.show.fit .sv{aspect-ratio:30/11}
 .show .sv img.on{opacity:1}
 .show .cap{background:var(--royal);text-align:center;font-weight:600;font-size:15px;padding:12px 14px;min-height:48px}
 .show .seg{display:flex;gap:4px;padding:10px 14px 0}
@@ -403,7 +404,7 @@ dialog.lb button{position:fixed;top:14px;right:14px;width:48px;height:48px;borde
  .tiles{grid-template-columns:1fr}.tile{height:170px}.tile+.tile{border-left:0;border-top:1px solid rgba(255,255,255,.15)}
  .role,.feat,.extras,.match,.pu .wrap,.chero .wrap,.cintro,footer .wrap{grid-template-columns:1fr}
  .feat:nth-child(even) .fv{order:0}
- .role .show{max-width:520px}
+ .role .show{max-width:520px}.role.stack .show{max-width:none}
  .more,.grid3,.know{grid-template-columns:1fr 1fr}
  .box .two{grid-template-columns:1fr}
  .books{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -729,7 +730,7 @@ const showHTML=(s,cls,label)=>`<div class="show ${cls||''}${s.length<2?' one':''
 <div class="sv">${s.map(([u,c],i)=>`<img src="${u}" alt="${esc(c)}" data-cap="${esc(c)}" loading="lazy" class="${i?'':'on'}">`).join('')}</div>
 <div class="cap" aria-live="polite">${esc(s[0][1])}</div><div class="seg" aria-hidden="true">${s.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
 <div class="ctl"><button type="button" class="pv" aria-label="Previous photo, ${esc(label)}">${IC.prev}</button><button type="button" class="nx" aria-label="Next photo, ${esc(label)}">${IC.next}</button><button type="button" class="zm" aria-label="Open photo larger">${IC.zoom}</button><span class="n">1 / ${s.length}</span></div></div>`;
-$('#roles').innerHTML=ROLES.map(r=>`<div class="role rv"><div class="rc"><h3>${esc(r.t)}</h3><p class="when">${esc(r.w)}</p><ul>${r.li.map(x=>'<li>'+x+'</li>').join('')}</ul>${r.go?`<a class="go" href="${r.go[1]}">${esc(r.go[0])} →</a>`:''}</div>${showHTML(r.s,r.cls,r.t)}</div>`).join('');
+$('#roles').innerHTML=ROLES.map(r=>`<div class="role rv${r.cls==='fit'?' stack':''}"><div class="rc"><h3>${esc(r.t)}</h3><p class="when">${esc(r.w)}</p><ul>${r.li.map(x=>'<li>'+x+'</li>').join('')}</ul>${r.go?`<a class="go" href="${r.go[1]}">${esc(r.go[0])} →</a>`:''}</div>${showHTML(r.s,r.cls,r.t)}</div>`).join('');
 const MORE=[['Governor’s School for Emerging Technologies','Tennessee Tech · Summer 2026','HPC and Agentic AI, including 3 weeks with the high-performance computing team.'],
  ['IT Operations Intern · NRIVA','Summer 2026','Portal admin work and a proposal to automate reviews.'],
  ['Badminton Club','Vice President and co-founder','I helped start the club and help run it.'],
