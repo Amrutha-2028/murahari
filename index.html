@@ -358,6 +358,7 @@ textarea{min-height:110px;resize:vertical}
 .ov p{font-size:15px;color:#dfe4ef;margin:12px 0 0}
 .ov button{all:unset;cursor:pointer;margin-top:20px;font:12px var(--px);color:#fff;padding:15px 20px;background:var(--red);border-radius:6px}
 .ov button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.ov .yay{font-size:13px;line-height:1.8}.ov .won{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font:8px var(--px);color:#fff}.ov .won span{background:var(--red);padding:6px 7px}.ov .ovl{display:block;margin-top:14px;color:#fff;font-weight:700;text-decoration:underline;min-height:44px;line-height:44px}
 .sign{position:absolute;left:10px;right:10px;top:50%;transform:translateY(-50%);z-index:5;max-height:calc(100% - 20px);overflow:auto;background:#fff;color:var(--ink);border:3px solid var(--red);border-radius:8px;padding:14px 16px;text-align:left;animation:pin .3s}
 .sign[hidden]{display:none}
 .sign .lv{font-size:11px;font-weight:700;color:var(--red);letter-spacing:.06em}
@@ -637,9 +638,9 @@ dialog.lb button{position:fixed;top:14px;right:14px;width:48px;height:48px;borde
    <div class="gtoast" id="gtoast" hidden></div>
   </div>
   <div class="worlds">
-   <div><b class="px">WORLD 1</b><h3>Blueprint</h3><p>Dashed sketch platforms. They crumble after one bounce, like a first draft.</p></div>
-   <div><b class="px">WORLD 2</b><h3>Prototype</h3><p>Solid but still being tested. Some of them start moving.</p></div>
-   <div><b class="px">WORLD 3</b><h3>Final build</h3><p>Riveted steel. Built to last, just like a chapter that keeps its members.</p></div>
+   <div><b class="px">WORLD 1</b><h3>Blueprint</h3><p>Navy blueprint grid. Dashed sketch platforms crumble after one bounce, like a first draft. Level 1 is hiding here.</p></div>
+   <div><b class="px">WORLD 2</b><h3>Prototype</h3><p>The workshop turns teal with spinning gears. Platforms are solid but still being tested, and some start moving. Level 2 is here.</p></div>
+   <div><b class="px">WORLD 3</b><h3>Final build</h3><p>A red night sky over the city. Riveted steel, built to last like a chapter that keeps its members. Find Level 3 to win.</p></div>
   </div>
   <h2 class="bh">Boosters</h2>
   <div class="boost">
@@ -850,21 +851,24 @@ const TOPJ=TOP.slice(0,8).concat(["s.HHrrrrrrHH.s","RRHrrrrrrrrHRR","..HRrrrrrrR
 const FR={idle:TOP.concat(LEGS.idle),a:TOP.concat(LEGS.a),b:TOP.concat(LEGS.b),j:TOPJ.concat(LEGS.j)};
 const spr=(m,x,y,f)=>{for(let r=0;r<m.length;r++){const row=m[r];for(let c=0;c<14;c++){const ch=row[f?13-c:c];if(ch&&ch!=='.'){g.fillStyle=PAL[ch];g.fillRect(x+c,y+r,1,1)}}}};
 let tick=0;window.__FR=FR;window.__PAL=PAL;
-let pl,plats,camY,best,lives,signN,nextSign,potN,boostN,rocket,net,world,running=false,over=false,inp={l:0,r:0},last=0;
-function reset(){pl={x:W/2-6,y:H-60,vx:0,vy:-4.9,f:false};plats=[{x:0,y:H-12,w:W,h:6,ground:1}];camY=0;best=0;lives=3;signN=0;nextSign=-160;potN=-700;boostN=-160;rocket=0;net=0;world=-1;over=false;let y=H-12;while(y>-H){y-=gap();addPlat(y)};upd()}
+let won=false,conf=[],bgc=[10,33,72],pl,plats,camY,best,lives,signN,nextSign,potN,boostN,rocket,net,world,running=false,over=false,inp={l:0,r:0},last=0;
+function reset(){pl={x:W/2-6,y:H-60,vx:0,vy:-4.9,f:false};plats=[{x:0,y:H-12,w:W,h:6,ground:1}];camY=0;best=0;lives=3;signN=0;nextSign=-160;potN=-700;boostN=-160;rocket=0;net=0;world=-1;over=false;won=false;conf=[];let y=H-12;while(y>-H){y-=gap();addPlat(y)};upd()}
 const gap=()=>22+Math.random()*16;
-const wOf=h=>h<150?0:h<400?1:2;
+const wOf=h=>h<110?0:h<220?1:2;const SIGNY=[-240,-1340,-2540];
 function addPlat(y){const hh=Math.max(0,Math.round((H-60-y)/10)),wd=wOf(hh);const p={x:Math.random()*(W-48),y,w:48,h:5,wd,mv:wd>0&&Math.random()<(wd===1?.18:.3)?(Math.random()<.5?-.35:.35):0,frag:wd===0&&Math.random()<.12};
- if(signN<3&&y<nextSign){p.sign=signN++;p.w=56;p.x=Math.random()*(W-56);p.mv=0;nextSign=y-300}
+ if(signN<3&&y<SIGNY[signN]){p.sign=signN++;p.w=56;p.x=Math.random()*(W-56);p.mv=0;p.frag=0}
  else if(y<potN){p.pot=1;potN=y-900;p.frag=0}
  else if(y<boostN){const r=Math.random();p.bst=r<.5?'spring':r<.8?'rocket':'net';p.frag=0;boostN=y-(220+Math.random()*200)}
  plats.push(p)}
-const WN=['BLUEPRINT','PROTOTYPE','FINAL BUILD'];function hurt(){const g=$('#gwrap');g.classList.remove('hurt');void g.offsetWidth;g.classList.add('hurt');setTimeout(()=>g.classList.remove('hurt'),450)}let tT;function gt(m){const t=$('#gtoast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,1800)}
+const WN=['BLUEPRINT','PROTOTYPE','FINAL BUILD'],BG=[[10,33,72],[22,66,92],[74,14,32]];function hurt(){const g=$('#gwrap');g.classList.remove('hurt');void g.offsetWidth;g.classList.add('hurt');setTimeout(()=>g.classList.remove('hurt'),450)}let tT;function gt(m){const t=$('#gtoast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,1800)}
 function upd(){$('#lives').innerHTML=Array.from({length:Math.max(3,lives)},(_,i)=>`<i class="${i<lives?'on':''}"></i>`).join('')+(net?'<em>NET</em>':'');$('#score').textContent=best;const w=wOf(best);if(w!==world){if(world>=0)gt('WORLD '+(w+1)+': '+WN[w]);world=w;$('#stage').textContent=WN[w]}}
 const sign=$('#sign');let paused=false;
 function showSign(i){const a=PLAN[i];paused=true;inp={l:0,r:0};
  sign.hidden=false;sign.innerHTML=`<span class="lv">LEVEL ${i+1} OF 3 · ${esc(a.n.toUpperCase())}</span><b>${esc(a.t)}</b><p>${esc(a.pr)}</p><ul>${a.sol.slice(0,2).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div class="sb"><button id="cont">${i<2?'Keep climbing ▶':'Finish the climb ▶'}</button><a href="#campaign" data-l="${i}">Full plan →</a></div>`;
- const c=$('#cont');c.focus({preventScroll:true});c.addEventListener('click',()=>{sign.hidden=true;paused=false;cv.focus({preventScroll:true});if(i===2)gt('ALL 3 PLATFORMS FOUND!')})}
+ const c=$('#cont');c.focus({preventScroll:true});c.addEventListener('click',()=>{sign.hidden=true;if(i===2){win();return}paused=false;cv.focus({preventScroll:true})})}
+function win(){won=true;running=false;over=true;paused=false;if(!reduce)conf=Array.from({length:70},()=>({x:Math.random()*W,y:-Math.random()*H,v:.6+Math.random()*1.2,c:['#ef3340','#ffd23f','#ffffff','#5b8fff'][Math.random()*4|0]}));
+ $('#ov').hidden=false;$('#ov').innerHTML=`<div><h3 class="yay">YAY! YOU CLEARED<br>ALL 3 LEVELS!</h3><p class="won"><span>RECRUIT ✓</span><span>HYPE ✓</span><span>KEEP ✓</span></p><p>You climbed ${best} and found every one of my platforms. Thanks for climbing my whole plan with me!</p><button id="go">PLAY AGAIN</button><a class="ovl" href="#campaign">See the full plan →</a></div>`;
+ $('#go').addEventListener('click',start);$('#go').focus({preventScroll:true})}
 function step(){if(paused)return;
  const dir=(inp.r?1:0)-(inp.l?1:0);pl.vx+=(dir*1.9-pl.vx)*.22;if(dir)pl.f=dir<0;
  pl.x+=pl.vx;if(pl.x<-12)pl.x=W;if(pl.x>W)pl.x=-12;
@@ -882,9 +886,15 @@ function step(){if(paused)return;
  if(pl.y-camY>H+10&&net){net=0;upd();pl.vy=-9;pl.y=camY+H;gt('YOUR MENTOR CAUGHT YOU')}
  if(pl.y-camY>H+10){lives--;upd();hurt();if(lives>0){gt('OUCH! '+lives+(lives===1?' HEART':' HEARTS')+' LEFT');const c=plats.filter(p=>p.y-camY>H*.45&&p.y-camY<H-10).sort((a,b)=>b.y-a.y)[0]||plats[plats.length-1];pl.x=c.x+c.w/2-6;pl.y=c.y-40;pl.vy=-4.9}else{over=true;running=false;$('#ov').hidden=false;$('#ov').innerHTML=`<div><h3>GAME OVER</h3><p>You climbed ${best}. Every few hops is one of my platforms. Try again?</p><button id="go">PLAY AGAIN</button></div>`;$('#go').addEventListener('click',start);$('#go').focus({preventScroll:true})}}}
 function draw(){
- g.fillStyle='#0a2148';g.fillRect(0,0,W,H);
- const o=((-camY*.6)%16+16)%16;g.fillStyle='rgba(160,190,255,.07)';for(let x=0;x<W;x+=16)g.fillRect(x,0,1,H);for(let y=o;y<H;y+=16)g.fillRect(0,y,W,1);
- const o2=((-camY*.3)%240+240)%240;g.strokeStyle='rgba(120,160,255,.18)';g.setLineDash([3,3]);g.beginPath();g.arc(40,o2-40,16,0,6.283);g.stroke();g.strokeRect(118,o2+60,40,26);g.setLineDash([]);
+ const wi=Math.max(0,world),T=BG[wi];for(let k=0;k<3;k++)bgc[k]+=(T[k]-bgc[k])*.04;
+ g.fillStyle=`rgb(${bgc.map(Math.round)})`;g.fillRect(0,0,W,H);
+ const o=((-camY*.6)%16+16)%16,o2=((-camY*.3)%240+240)%240;
+ if(wi===0){g.fillStyle='rgba(160,190,255,.07)';for(let x=0;x<W;x+=16)g.fillRect(x,0,1,H);for(let y=o;y<H;y+=16)g.fillRect(0,y,W,1);
+  g.strokeStyle='rgba(120,160,255,.18)';g.setLineDash([3,3]);g.beginPath();g.arc(40,o2-40,16,0,6.283);g.stroke();g.strokeRect(118,o2+60,40,26);g.setLineDash([])}
+ else if(wi===1){g.fillStyle='rgba(255,255,255,.10)';for(let x=8;x<W;x+=16)for(let y=o;y<H;y+=16)g.fillRect(x,y,1,1);
+  g.strokeStyle='rgba(255,210,63,.22)';for(const [cx,cy,r] of [[34,o2+30,14],[140,o2-70,10],[120,o2+150,18]]){g.beginPath();g.arc(cx,cy,r,0,6.283);g.stroke();for(let a=0;a<8;a++){const t=a*.785+tick*.01;g.fillStyle='rgba(255,210,63,.22)';g.fillRect(Math.round(cx+Math.cos(t)*(r+2))-1,Math.round(cy+Math.sin(t)*(r+2))-1,3,3)}}}
+ else{for(let i=0;i<40;i++){const sx=(i*53)%W,sy=(((i*97)%H)+(-camY*.15))%H;g.fillStyle=(i+(tick>>4))%7?'rgba(255,255,255,.55)':'#ffd23f';g.fillRect(sx,(sy+H)%H,1,1)}
+  g.fillStyle='rgba(0,0,0,.22)';for(let x=0;x<W;x+=18){const bh=24+((x*7)%5)*9;g.fillRect(x,H-bh,14,bh)}}
  for(const p of plats){const y=Math.round(p.y-camY);if(y<-30||y>H)continue;const x=Math.round(p.x);
   if(p.ground){g.fillStyle='#17407e';g.fillRect(0,y,W,H-y);g.fillStyle='#ff4d55';g.fillRect(0,y,W,2);continue}
   if(p.gone)continue;
@@ -898,6 +908,7 @@ function draw(){
   if(p.sign!==undefined){g.fillStyle='#e9f1ff';g.fillRect(x+p.w-10,y-14,2,14);g.fillStyle=p.hit?'#33496f':'#e3262f';g.fillRect(x+p.w-20,y-22,22,10);g.fillStyle='#fff';g.font='6px "Press Start 2P", monospace';g.fillText('LV'+(p.sign+1),x+p.w-18,y-14)}
   if(p.pot){const px=x+p.w/2-3;g.fillStyle='#d7e7ff';g.fillRect(px+2,y-11,2,2);g.fillStyle='#ffd23f';g.fillRect(px,y-9,6,8);g.fillStyle='#fff';g.fillRect(px+1,y-8,1,3)}}
  if(rocket>0&&tick%2){g.fillStyle='#ffd23f';g.fillRect(Math.round(pl.x)+4,Math.round(pl.y-camY)+16,4,3)}
+ if(conf.length){for(const c of conf){c.y+=c.v;if(c.y>H)c.y=-4;g.fillStyle=c.c;g.fillRect(Math.round(c.x),Math.round(c.y),2,3)}}
  tick++;const fr=pl.vy<-1?FR.j:(Math.abs(pl.vx)>.4?(Math.floor(tick/7)%2?FR.a:FR.b):FR.idle);spr(fr,Math.round(pl.x)-1,Math.round(pl.y-camY)-2,pl.f)}
 function loop(t){if(running&&!document.hidden&&cv.offsetParent){const n=Math.min(3,Math.round((t-last)/16.67)||1);for(let i=0;i<n;i++)if(running)step()}if(cv.offsetParent)draw();last=t;requestAnimationFrame(loop)}
 function start(){paused=false;sign.hidden=true;reset();running=true;$('#ov').hidden=true;cv.focus({preventScroll:true})}
